@@ -1,0 +1,23 @@
+# الحزم المثبتة
+node_modules/
+
+# ملفات البناء
+.next/
+out/
+build/
+
+# ملفات تتولد تلقائيًا
+next-env.d.ts
+*.tsbuildinfo
+
+# المتغيرات السرية
+.env*
+!.env.example
+
+# Vercel
+.vercel/
+
+# ملفات النظام والأخطاء
+.DS_Store
+Thumbs.db
+npm-debug.log*
