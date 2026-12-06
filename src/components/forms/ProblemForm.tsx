@@ -100,7 +100,16 @@ export function ProblemForm() {
   }
 
   return (
-    <form className="form-body" onSubmit={handleSubmit(onSubmit)} onChange={() => status === "error" && setStatus("idle")} noValidate>
+    <form
+      className="form-body"
+      onSubmit={(event) => {
+        void handleSubmit(onSubmit)(event);
+      }}
+      onChange={() => {
+        if (status === "error") setStatus("idle");
+      }}
+      noValidate
+    >
       <div
         aria-hidden="true"
         style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", opacity: 0, pointerEvents: "none" }}

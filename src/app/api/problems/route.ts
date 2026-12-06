@@ -1,30 +1,13 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/lib/security/rate-limit";
+import { fail, guardRequest } from "@/lib/security/request";
 import {
   countryCodes,
   problemSchema,
   toEnglishDigits,
   type ProblemInput,
 } from "@/lib/validation/problem";
-
-const MAX_BODY_CHARS = 10_000;
-const MIN_FILL_MS = 3000;
-
-function fail(message: string, status: number) {
-  return NextResponse.json({ ok: false, message }, { status });
-}
-
-function isSameOrigin(request: Request) {
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("host");
-  if (!origin || !host) return true;
-  try {
-    return new URL(origin).host === host;
-  } catch {
-    return false;
-  }
-}
 
 function buildContact(data: ProblemInput) {
   if (data.contactMethod === "none") return null;
@@ -44,38 +27,10 @@ function buildContact(data: ProblemInput) {
 }
 
 export async function POST(request: Request) {
-  if (!isSameOrigin(request)) {
-    return fail("الطلب غير مسموح.", 403);
-  }
+  const guard = await guardRequest(request);
+  if (!guard.ok) return guard.response;
 
-  const raw = await request.text();
-  if (raw.length > MAX_BODY_CHARS) {
-    return fail("الطلب كبير جدًا.", 413);
-  }
-
-  let body: unknown;
-  try {
-    body = JSON.parse(raw);
-  } catch {
-    return fail("الطلب غير صالح.", 400);
-  }
-  if (typeof body !== "object" || body === null || Array.isArray(body)) {
-    return fail("الطلب غير صالح.", 400);
-  }
-
-  const { trap, elapsedMs, ...fields } = body as Record<string, unknown>;
-
-  // الحقل المخفي: البوت يعبيه، فنتظاهر بالنجاح ونتجاهل الطلب
-  if (typeof trap === "string" && trap.trim() !== "") {
-    return NextResponse.json({ ok: true });
-  }
-
-  // أسرع من ٣ ثواني من فتح الصفحة = غالبًا بوت
-  if (typeof elapsedMs !== "number" || elapsedMs < MIN_FILL_MS) {
-    return fail("استعجلت شوي، انتظر لحظة وحاول مرة ثانية.", 400);
-  }
-
-  const parsed = problemSchema.safeParse(fields);
+  const parsed = problemSchema.safeParse(guard.fields);
   if (!parsed.success) {
     return fail("في بيانات غير صحيحة، راجع الحقول وحاول مرة ثانية.", 400);
   }
