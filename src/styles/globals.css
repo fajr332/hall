@@ -220,3 +220,36 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* صفحة شارك مشكلتك */
+.form-page { max-width: 720px; padding-block: 45px 60px; }
+.form-window { border: 1.5px solid var(--border); border-radius: 14px; box-shadow: var(--hard-shadow); background: var(--card); overflow: hidden; }
+.form-window .window-bar { background: var(--primary); }
+.form-title { font-size: 32px; line-height: 1.5; font-weight: 700; margin: 0 0 24px; text-align: center; }
+.form-body { display: flex; flex-direction: column; gap: 22px; padding: 28px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .contact-box legend { font-weight: 700; }
+.input { width: 100%; border: 1.5px solid var(--border); border-radius: 12px; background: var(--background); color: var(--foreground); padding: 9px 14px; font: inherit; font-size: 18px; }
+textarea.input { resize: vertical; }
+.input[dir="ltr"] { text-align: right; }
+.input[aria-invalid="true"] { border-width: 2.5px; background: var(--secondary); }
+.field-error { margin: 0; font-size: 16px; font-weight: 700; color: oklch(0.5 0.17 25); }
+.contact-box { border: 1.5px solid var(--border); border-radius: 12px; background: var(--leaf); padding: 12px 18px 18px; margin: 0; min-width: 0; }
+.contact-box legend { padding-inline: 8px; }
+.contact-box p { margin: 0 0 8px; font-size: 18px; }
+.contact-box .hint { font-size: 15px; color: var(--muted-foreground); }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 12px; }
+.choice { display: flex; align-items: center; gap: 7px; border: 1.5px solid var(--border); border-radius: 999px; background: var(--card); padding: 3px 15px; cursor: pointer; }
+.choice:has(input:checked) { background: var(--primary); box-shadow: var(--small-shadow); }
+.choice input { accent-color: var(--foreground); }
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact-row .input { flex: 1; min-width: 180px; }
+.contact-row .code-select { flex: 0 1 200px; }
+.notice { margin: 0; border: 1.5px dashed var(--border); border-radius: 12px; background: var(--sun); padding: 10px 16px; font-size: 17px; }
+.form-body .retro-button { align-self: center; }
+.form-status { margin: 0; text-align: center; font-weight: 700; }
+@media (max-width: 550px) {
+  .form-page { padding-block: 28px 40px; }
+  .form-body { padding: 20px 16px; }
+  .form-title { font-size: 28px; }
+}
