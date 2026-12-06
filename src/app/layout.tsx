@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-import { Alexandria, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { El_Messiri, Rakkas } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import "@/styles/globals.css";
 
-const bodyFont = IBM_Plex_Sans_Arabic({
+const bodyFont = El_Messiri({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
 });
 
-const headingFont = Alexandria({
+const logoFont = Rakkas({
+  weight: "400",
   subsets: ["arabic", "latin"],
-  variable: "--font-alexandria",
+  variable: "--font-rakkas",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} (${siteConfig.latinName})`,
+    default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -28,14 +28,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="ar"
-      dir="rtl"
-      className={`${bodyFont.variable} ${headingFont.variable}`}
-    >
-      <body className="min-h-dvh bg-surface font-sans text-ink antialiased">
-        {children}
-      </body>
+    <html lang="ar" dir="rtl" className={`${bodyFont.variable} ${logoFont.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

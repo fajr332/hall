@@ -1,14 +1,23 @@
-import { Lightbulb } from "lucide-react";
-import { siteConfig } from "@/lib/site";
+import { Hero } from "@/components/home/Hero";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { Invitation } from "@/components/home/Invitation";
+import { LatestProblems } from "@/components/home/LatestProblems";
+import { Stats } from "@/components/home/Stats";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 
 export default function HomePage() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col items-start justify-center gap-4 px-6">
-      <Lightbulb aria-hidden className="size-10 text-brand" />
-      <h1 className="font-heading text-3xl font-bold leading-normal sm:text-5xl">
-        {siteConfig.headline}
-      </h1>
-      <p className="text-lg text-muted">{siteConfig.description}</p>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Stats />
+        <LatestProblems />
+        <HowItWorks />
+        <Invitation />
+      </main>
+      <Footer />
+    </>
   );
 }
