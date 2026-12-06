@@ -270,3 +270,15 @@ textarea.input { resize: vertical; }
 .story-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .story-links .retro-button { font-size: 17px; }
 .story-links a[href^="mailto"] { direction: ltr; }
+
+/* نصوص طويلة (الخصوصية) */
+.prose { padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.prose h2 { font-size: 25px; font-weight: 700; margin: 18px 0 0; line-height: 1.5; }
+.prose p, .prose li { font-size: 19px; line-height: 1.9; margin: 0; }
+.prose ul { margin: 0; padding-inline-start: 24px; display: flex; flex-direction: column; gap: 6px; }
+.prose a { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 550px) {
+  .prose { padding: 20px 16px; }
+  .prose h2 { font-size: 22px; }
+  .prose p, .prose li { font-size: 18px; }
+}
