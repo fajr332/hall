@@ -14,13 +14,13 @@ export function Header() {
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="التنقل الرئيسي">
           <Link className="nav-link active" href="/" onClick={() => setMenuOpen(false)} aria-current="page">الرئيسية</Link>
-          <a className="nav-link" href="#latest" onClick={() => setMenuOpen(false)}>استكشف المشاكل</a>
+          <Link className="nav-link" href="/#latest" onClick={() => setMenuOpen(false)}>استكشف المشاكل</Link>
           <button type="button" className="retro-nav nav-link deferred" disabled title="قريبًا">عن حلّ</button>
         </nav>
 
-        <button type="button" className="retro-button retro-sun header-share deferred" disabled title="قريبًا">
+        <Link className="retro-button retro-sun header-share" href="/submit">
           <Icon name="plus" />شارك مشكلتك
-        </button>
+        </Link>
 
         <button
           type="button"

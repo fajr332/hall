@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/components/layout/Icon";
 
 export function Hero() {
@@ -27,9 +28,9 @@ export function Hero() {
             <a className="retro-button retro-primary" href="#latest">
               استكشف المشاكل<Icon name="arrow" />
             </a>
-            <button type="button" className="retro-button retro-paper deferred" disabled title="قريبًا">
+            <Link className="retro-button retro-paper" href="/submit">
               شارك مشكلتك<Icon name="plus" />
-            </button>
+            </Link>
           </div>
           <p className="hero-footnote">لكل عقل مبدع، ولكل مشكلة تستاهل حلّ</p>
         </div>

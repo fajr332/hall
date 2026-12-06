@@ -10,7 +10,7 @@ export function Footer() {
             <span className="footer-note">من مشكلة… لفكرة… لحلّ</span>
           </div>
           <nav className="footer-links" aria-label="روابط التذييل">
-            <a className="nav-link" href="#latest">استكشف المشاكل</a>
+            <Link className="nav-link" href="/#latest">استكشف المشاكل</Link>
             <button type="button" className="retro-nav deferred" disabled title="قريبًا">عن حلّ</button>
             <button type="button" className="retro-nav deferred" disabled title="قريبًا">اقتراحاتكم</button>
             <button type="button" className="retro-nav deferred" disabled title="قريبًا">الخصوصية</button>

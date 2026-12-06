@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/components/layout/Icon";
 
 export function Invitation() {
@@ -5,9 +6,9 @@ export function Invitation() {
     <section className="page-shell invitation">
       <span className="invitation-note">يمكن فكرتهم تبدأ من مشكلتك</span>
       <h2>عندك مشكلة ما لقيت لها حل؟</h2>
-      <button type="button" className="retro-button retro-sun deferred" disabled title="قريبًا">
+      <Link className="retro-button retro-sun" href="/submit">
         شاركها<Icon name="arrow" />
-      </button>
+      </Link>
     </section>
   );
 }
