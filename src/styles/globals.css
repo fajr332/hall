@@ -253,3 +253,20 @@ textarea.input { resize: vertical; }
   .form-body { padding: 20px 16px; }
   .form-title { font-size: 28px; }
 }
+
+/* صفحة عن حلّ */
+.story { padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.story p { margin: 0; font-size: 21px; line-height: 1.9; }
+.story .story-hello { font-size: 26px; font-weight: 700; }
+.story-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 14px; }
+@media (max-width: 550px) {
+  .story { padding: 20px 16px; }
+  .story p { font-size: 19px; }
+  .story-actions .retro-button { flex: 1; min-width: 0; font-size: 15px; padding: 9px 8px; }
+}
+
+.story-contact { border: 1.5px dashed var(--border); border-radius: 12px; background: var(--sky); padding: 16px 18px; text-align: center; }
+.story-contact p { font-size: 19px; margin-bottom: 12px; }
+.story-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.story-links .retro-button { font-size: 17px; }
+.story-links a[href^="mailto"] { direction: ltr; }

@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/layout/Icon";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const close = () => setMenuOpen(false);
 
   return (
     <header className="site-header">
@@ -13,9 +16,9 @@ export function Header() {
         <Link className="logo" href="/" aria-label="حلّ، الرئيسية">حــــــلّ</Link>
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="التنقل الرئيسي">
-          <Link className="nav-link active" href="/" onClick={() => setMenuOpen(false)} aria-current="page">الرئيسية</Link>
-          <Link className="nav-link" href="/#latest" onClick={() => setMenuOpen(false)}>استكشف المشاكل</Link>
-          <button type="button" className="retro-nav nav-link deferred" disabled title="قريبًا">عن حلّ</button>
+          <Link className={`nav-link${pathname === "/" ? " active" : ""}`} href="/" onClick={close} aria-current={pathname === "/" ? "page" : undefined}>الرئيسية</Link>
+          <Link className="nav-link" href="/#latest" onClick={close}>استكشف المشاكل</Link>
+          <Link className={`nav-link${pathname === "/about" ? " active" : ""}`} href="/about" onClick={close} aria-current={pathname === "/about" ? "page" : undefined}>عن حلّ</Link>
         </nav>
 
         <Link className="retro-button retro-sun header-share" href="/submit">

@@ -11,7 +11,7 @@ export function Footer() {
           </div>
           <nav className="footer-links" aria-label="روابط التذييل">
             <Link className="nav-link" href="/#latest">استكشف المشاكل</Link>
-            <button type="button" className="retro-nav deferred" disabled title="قريبًا">عن حلّ</button>
+            <Link className="nav-link" href="/about">عن حلّ</Link>
             <button type="button" className="retro-nav deferred" disabled title="قريبًا">اقتراحاتكم</button>
             <button type="button" className="retro-nav deferred" disabled title="قريبًا">الخصوصية</button>
           </nav>
