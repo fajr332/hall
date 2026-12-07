@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 import { checkRateLimit } from "@/lib/security/rate-limit";
@@ -82,6 +83,9 @@ export async function POST(request: Request) {
         return fail("تعذر نشر المشكلة الحين، حاول بعد شوي.", 500);
       }
     }
+
+    // تحديث الرئيسية فورًا بدل انتظار الدقيقة
+    revalidatePath("/");
 
     return NextResponse.json({ ok: true, id: problem.id }, { status: 201 });
   } catch (error) {

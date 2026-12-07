@@ -6,6 +6,9 @@ import { Stats } from "@/components/home/Stats";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 
+// الصفحة تتجدد كل دقيقة، فما كل زيارة تسأل القاعدة
+export const revalidate = 60;
+
 export default function HomePage() {
   return (
     <>

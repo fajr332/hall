@@ -9,6 +9,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const close = () => setMenuOpen(false);
+  const onProblems = pathname.startsWith("/problems");
 
   return (
     <header className="site-header">
@@ -17,7 +18,7 @@ export function Header() {
 
         <nav className={`main-nav${menuOpen ? " is-open" : ""}`} aria-label="التنقل الرئيسي">
           <Link className={`nav-link${pathname === "/" ? " active" : ""}`} href="/" onClick={close} aria-current={pathname === "/" ? "page" : undefined}>الرئيسية</Link>
-          <Link className="nav-link" href="/#latest" onClick={close}>استكشف المشاكل</Link>
+          <Link className={`nav-link${onProblems ? " active" : ""}`} href="/problems" onClick={close} aria-current={onProblems ? "page" : undefined}>استكشف المشاكل</Link>
           <Link className={`nav-link${pathname === "/about" ? " active" : ""}`} href="/about" onClick={close} aria-current={pathname === "/about" ? "page" : undefined}>عن حلّ</Link>
         </nav>
 
