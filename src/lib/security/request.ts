@@ -8,6 +8,11 @@ export function fail(message: string, status: number) {
   return NextResponse.json({ ok: false, message }, { status });
 }
 
+/** يحول رقم المشكلة من الرابط، أو يرجع null إذا غير صالح. */
+export function parseProblemId(value: string) {
+  return /^\d{1,10}$/.test(value) ? Number.parseInt(value, 10) : null;
+}
+
 function isSameOrigin(request: Request) {
   const origin = request.headers.get("origin");
   const host = request.headers.get("host");
@@ -23,8 +28,18 @@ type GuardResult =
   | { ok: true; fields: Record<string, unknown> }
   | { ok: false; response: NextResponse };
 
+type GuardOptions = {
+  /** النماذج الطويلة تفحص وقت التعبئة، وأزرار التفاعل لا. */
+  checkFillTime?: boolean;
+};
+
 /** يفحص المصدر والحجم وصيغة JSON والفخ المخفي ووقت التعبئة. */
-export async function guardRequest(request: Request): Promise<GuardResult> {
+export async function guardRequest(
+  request: Request,
+  options: GuardOptions = {},
+): Promise<GuardResult> {
+  const { checkFillTime = true } = options;
+
   if (!isSameOrigin(request)) {
     return { ok: false, response: fail("الطلب غير مسموح.", 403) };
   }
@@ -52,7 +67,7 @@ export async function guardRequest(request: Request): Promise<GuardResult> {
   }
 
   // أسرع من ٣ ثواني من فتح الصفحة = غالبًا بوت
-  if (typeof elapsedMs !== "number" || elapsedMs < MIN_FILL_MS) {
+  if (checkFillTime && (typeof elapsedMs !== "number" || elapsedMs < MIN_FILL_MS)) {
     return {
       ok: false,
       response: fail("استعجلت شوي، انتظر لحظة وحاول مرة ثانية.", 400),

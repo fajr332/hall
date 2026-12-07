@@ -3,14 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Icon } from "@/components/layout/Icon";
 import { BookmarkButton } from "@/components/problems/BookmarkButton";
 import { CopyLinkButton } from "@/components/problems/CopyLinkButton";
 import { MessageCard } from "@/components/problems/MessageCard";
-import { formatCount, formatDate, formatProblemNumber } from "@/lib/format";
-import { getProblemById } from "@/lib/problems";
+import { ProblemActions } from "@/components/problems/ProblemActions";
+import { formatDate, formatProblemNumber } from "@/lib/format";
+import { getProblemById, type PublicProblem } from "@/lib/problems";
 
-// الصفحة تتجدد كل دقيقة
+// الصفحة تتجدد كل دقيقة، وأزرار التفاعل تحدّثها فورًا
 export const revalidate = 60;
 
 type Params = Promise<{ id: string }>;
@@ -60,7 +60,14 @@ export default async function ProblemPage({ params }: { params: Params }) {
             text="جرّب تحدّث الصفحة بعد شوي."
           />
         ) : (
-          <ProblemDetail problem={result.problem} />
+          <>
+            <ProblemDetail problem={result.problem} />
+            <ProblemActions
+              problemId={result.problem.id}
+              initialAgree={result.problem.agreeCount}
+              initialBenefit={result.problem.benefitCount}
+            />
+          </>
         )}
       </main>
       <Footer />
@@ -68,11 +75,7 @@ export default async function ProblemPage({ params }: { params: Params }) {
   );
 }
 
-function ProblemDetail({
-  problem,
-}: {
-  problem: Extract<Awaited<ReturnType<typeof getProblemById>>, { kind: "ok" }>["problem"];
-}) {
+function ProblemDetail({ problem }: { problem: PublicProblem }) {
   const number = formatProblemNumber(problem.id);
 
   return (
@@ -90,9 +93,6 @@ function ProblemDetail({
         <p className="detail-description">{problem.description}</p>
       </div>
       <div className="problem-footer">
-        <span className="problem-count">
-          <Icon name="heart" />{formatCount(problem.agreeCount)} تواجههم
-        </span>
         <time className="problem-date" dateTime={problem.createdAt}>
           {formatDate(problem.createdAt)}
         </time>

@@ -13,6 +13,7 @@ export type PublicProblem = {
   description: string;
   status: "published" | "solved";
   agreeCount: number;
+  benefitCount: number;
   createdAt: string;
 };
 
@@ -40,12 +41,13 @@ type ProblemRow = {
   description: string;
   status: string;
   agree_count: number;
+  benefit_count: number;
   created_at: string;
 };
 
 // أعمدة عامة فقط، وسائل التواصل في جدول منفصل ولا تُقرأ هنا أبدًا
 const publicColumns =
-  "id, title, category, description, status, agree_count, created_at";
+  "id, title, category, description, status, agree_count, benefit_count, created_at";
 
 function toPublic(row: ProblemRow): PublicProblem {
   return {
@@ -55,6 +57,7 @@ function toPublic(row: ProblemRow): PublicProblem {
     description: row.description,
     status: row.status === "solved" ? "solved" : "published",
     agreeCount: row.agree_count,
+    benefitCount: row.benefit_count,
     createdAt: row.created_at,
   };
 }

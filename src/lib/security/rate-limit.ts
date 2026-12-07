@@ -8,7 +8,8 @@ export type RateLimitAction =
   | "solution"
   | "suggestion"
   | "report"
-  | "agree";
+  | "agree"
+  | "benefit";
 
 const limits: Record<
   RateLimitAction,
@@ -19,6 +20,7 @@ const limits: Record<
   suggestion: { limit: 3, windowSeconds: 3600 },
   report: { limit: 10, windowSeconds: 3600 },
   agree: { limit: 30, windowSeconds: 3600 },
+  benefit: { limit: 10, windowSeconds: 3600 },
 };
 
 async function getClientKey(): Promise<string> {
