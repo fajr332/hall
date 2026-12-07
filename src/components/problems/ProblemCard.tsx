@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/components/layout/Icon";
 import { BookmarkButton } from "@/components/problems/BookmarkButton";
 import { formatCount, formatDate, formatProblemNumber } from "@/lib/format";
@@ -14,7 +15,9 @@ export function ProblemCard({ problem }: { problem: PublicProblem }) {
       </div>
       <div className="problem-body">
         <div className="category">{problem.category}</div>
-        <h3>{problem.title}</h3>
+        <h3>
+          <Link href={`/problems/${problem.id}`}>{problem.title}</Link>
+        </h3>
         <p className="problem-description">{problem.description}</p>
       </div>
       <div className="problem-footer">

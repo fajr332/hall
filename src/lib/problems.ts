@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { getSupabaseAdmin } from "@/lib/supabase/server";
 
 export const PAGE_SIZE = 12;
@@ -10,6 +11,7 @@ export type PublicProblem = {
   title: string;
   category: string;
   description: string;
+  status: "published" | "solved";
   agreeCount: number;
   createdAt: string;
 };
@@ -26,17 +28,24 @@ export type ProblemPage = {
   total: number;
 };
 
+export type ProblemLookup =
+  | { kind: "ok"; problem: PublicProblem }
+  | { kind: "missing" }
+  | { kind: "error" };
+
 type ProblemRow = {
   id: number;
   title: string;
   category: string;
   description: string;
+  status: string;
   agree_count: number;
   created_at: string;
 };
 
 // أعمدة عامة فقط، وسائل التواصل في جدول منفصل ولا تُقرأ هنا أبدًا
-const publicColumns = "id, title, category, description, agree_count, created_at";
+const publicColumns =
+  "id, title, category, description, status, agree_count, created_at";
 
 function toPublic(row: ProblemRow): PublicProblem {
   return {
@@ -44,6 +53,7 @@ function toPublic(row: ProblemRow): PublicProblem {
     title: row.title,
     category: row.category,
     description: row.description,
+    status: row.status === "solved" ? "solved" : "published",
     agreeCount: row.agree_count,
     createdAt: row.created_at,
   };
@@ -143,3 +153,31 @@ export async function searchProblems(
     return null;
   }
 }
+
+/** مشكلة واحدة (منشورة أو محلولة). المخفية تعتبر غير موجودة. */
+export const getProblemById = cache(
+  async (id: number): Promise<ProblemLookup> => {
+    try {
+      const { data, error } = await getSupabaseAdmin()
+        .from("problems")
+        .select(publicColumns)
+        .eq("id", id)
+        .in("status", ["published", "solved"])
+        .maybeSingle();
+
+      if (error) {
+        console.error("getProblemById failed:", error.message);
+        return { kind: "error" };
+      }
+      if (!data) return { kind: "missing" };
+
+      return { kind: "ok", problem: toPublic(data as ProblemRow) };
+    } catch (error) {
+      console.error(
+        "getProblemById failed:",
+        error instanceof Error ? error.message : "unknown",
+      );
+      return { kind: "error" };
+    }
+  },
+);
