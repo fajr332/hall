@@ -419,3 +419,8 @@ textarea.input { resize: vertical; }
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.actions-note {
+  margin: 0;
+  opacity: 0.8;
+}

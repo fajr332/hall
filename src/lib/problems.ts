@@ -30,9 +30,11 @@ export type ProblemPage = {
 };
 
 export type ProblemLookup =
-  | { kind: "ok"; problem: PublicProblem }
+  | { kind: "ok"; problem: PublicProblem; hasContact: boolean }
   | { kind: "missing" }
   | { kind: "error" };
+
+export type SolutionTarget = "ok" | "missing" | "no_contact" | "error";
 
 type ProblemRow = {
   id: number;
@@ -45,7 +47,7 @@ type ProblemRow = {
   created_at: string;
 };
 
-// أعمدة عامة فقط، وسائل التواصل في جدول منفصل ولا تُقرأ هنا أبدًا
+// أعمدة عامة فقط، وسائل التواصل في جدول منفصل ولا تُقرأ قيمتها هنا أبدًا
 const publicColumns =
   "id, title, category, description, status, agree_count, benefit_count, created_at";
 
@@ -157,11 +159,13 @@ export async function searchProblems(
   }
 }
 
-/** مشكلة واحدة (منشورة أو محلولة). المخفية تعتبر غير موجودة. */
+/** مشكلة واحدة (منشورة أو محلولة) مع معرفة هل لها وسيلة تواصل. المخفية تعتبر غير موجودة. */
 export const getProblemById = cache(
   async (id: number): Promise<ProblemLookup> => {
     try {
-      const { data, error } = await getSupabaseAdmin()
+      const supabase = getSupabaseAdmin();
+
+      const { data, error } = await supabase
         .from("problems")
         .select(publicColumns)
         .eq("id", id)
@@ -174,7 +178,22 @@ export const getProblemById = cache(
       }
       if (!data) return { kind: "missing" };
 
-      return { kind: "ok", problem: toPublic(data as ProblemRow) };
+      // نسأل هل فيه وسيلة تواصل فقط، بدون قراءة قيمتها
+      const { data: contact, error: contactError } = await supabase
+        .from("problem_contacts")
+        .select("problem_id")
+        .eq("problem_id", id)
+        .maybeSingle();
+
+      if (contactError) {
+        console.error("getProblemById contact check failed:", contactError.message);
+      }
+
+      return {
+        kind: "ok",
+        problem: toPublic(data as ProblemRow),
+        hasContact: Boolean(contact),
+      };
     } catch (error) {
       console.error(
         "getProblemById failed:",
@@ -184,3 +203,42 @@ export const getProblemById = cache(
     }
   },
 );
+
+/** هل نقبل عرض حل لهذي المشكلة؟ (موجودة وفيها وسيلة تواصل) */
+export async function canOfferSolution(id: number): Promise<SolutionTarget> {
+  try {
+    const supabase = getSupabaseAdmin();
+
+    const { data: problem, error } = await supabase
+      .from("problems")
+      .select("id")
+      .eq("id", id)
+      .in("status", ["published", "solved"])
+      .maybeSingle();
+
+    if (error) {
+      console.error("canOfferSolution failed:", error.message);
+      return "error";
+    }
+    if (!problem) return "missing";
+
+    const { data: contact, error: contactError } = await supabase
+      .from("problem_contacts")
+      .select("problem_id")
+      .eq("problem_id", id)
+      .maybeSingle();
+
+    if (contactError) {
+      console.error("canOfferSolution contact check failed:", contactError.message);
+      return "error";
+    }
+
+    return contact ? "ok" : "no_contact";
+  } catch (error) {
+    console.error(
+      "canOfferSolution failed:",
+      error instanceof Error ? error.message : "unknown",
+    );
+    return "error";
+  }
+}

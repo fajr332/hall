@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Icon } from "@/components/layout/Icon";
 import { formatCount } from "@/lib/format";
 import { useAgreed, useBenefited, useReported } from "@/lib/device-state";
@@ -43,10 +44,12 @@ export function ProblemActions({
   problemId,
   initialAgree,
   initialBenefit,
+  hasContact,
 }: {
   problemId: number;
   initialAgree: number;
   initialBenefit: number;
+  hasContact: boolean;
 }) {
   const agreed = useAgreed();
   const benefited = useBenefited();
@@ -171,6 +174,12 @@ export function ProblemActions({
           {hasBenefited ? "سجلنا استفادتك" : "استفدت منها"}
         </button>
 
+        {hasContact && (
+          <Link className="retro-button retro-paper" href={`/solve?problem=${problemId}`}>
+            <Icon name="spark" />ابتكرت حلًا؟
+          </Link>
+        )}
+
         <button
           type="button"
           className="retro-button retro-paper"
@@ -181,6 +190,12 @@ export function ProblemActions({
           {hasReported ? "تم البلاغ" : "بلّغ"}
         </button>
       </div>
+
+      {!hasContact && (
+        <p className="actions-note">
+          صاحب هذي المشكلة ما ترك وسيلة تواصل، فما نقدر نوصل الحلول له.
+        </p>
+      )}
 
       {panel === "benefit" && !hasBenefited && (
         <form

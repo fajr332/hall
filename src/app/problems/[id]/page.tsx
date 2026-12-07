@@ -66,6 +66,7 @@ export default async function ProblemPage({ params }: { params: Params }) {
               problemId={result.problem.id}
               initialAgree={result.problem.agreeCount}
               initialBenefit={result.problem.benefitCount}
+              hasContact={result.hasContact}
             />
           </>
         )}
