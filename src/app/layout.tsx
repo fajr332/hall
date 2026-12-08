@@ -16,12 +16,26 @@ const logoFont = Rakkas({
   display: "swap",
 });
 
+// الوصف اللي يظهر في محركات البحث وبطاقة المعاينة
+const siteDescription =
+  "منصة عربية تعرض مشاكل حقيقية من كل المجالات، لتستلهم منها فكرة مشروعك أو حلًا تشارك به في هاكاثون.";
+
 export const metadata: Metadata = {
+  // عنوان الموقع الأساسي، تبنى منه روابط الصور في بطاقات المعاينة
+  metadataBase: new URL("https://hall-delta.vercel.app"),
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: siteDescription,
+  // بطاقة المعاينة عند نشر الرابط في لينكدإن وغيره
+  openGraph: {
+    type: "website",
+    locale: "ar_SA",
+    siteName: siteConfig.name,
+    title: "حلّ تُلهمك تبتكر حلولًا تصنع فرق حقيقي",
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({
