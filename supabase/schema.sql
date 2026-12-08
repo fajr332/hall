@@ -253,3 +253,8 @@ grant execute on function public.check_rate_limit(text, text, integer, integer)
   to service_role;
 grant execute on function public.adjust_agree(bigint, integer) to service_role;
 grant execute on function public.record_benefit(bigint, text) to service_role;
+
+
+-- وسم المشاكل الأولية «نموذج تجريبي» (أضيف بعد الإنشاء الأول)
+alter table public.problems
+  add column if not exists is_sample boolean not null default false;
