@@ -14,7 +14,12 @@ export function ProblemCard({ problem }: { problem: PublicProblem }) {
         <span className="window-controls" aria-hidden="true"><i /><i /><i /></span>
       </div>
       <div className="problem-body">
-        <div className="category">{problem.category}</div>
+        <div className="category">
+          {problem.category}
+          {problem.isSample && (
+            <span className="sample-badge">نموذج تجريبي</span>
+          )}
+        </div>
         <h3>
           <Link href={`/problems/${problem.id}`}>{problem.title}</Link>
         </h3>

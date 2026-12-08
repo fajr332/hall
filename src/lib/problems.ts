@@ -12,6 +12,7 @@ export type PublicProblem = {
   category: string;
   description: string;
   status: "published" | "solved";
+  isSample: boolean;
   agreeCount: number;
   benefitCount: number;
   createdAt: string;
@@ -42,6 +43,7 @@ type ProblemRow = {
   category: string;
   description: string;
   status: string;
+  is_sample: boolean;
   agree_count: number;
   benefit_count: number;
   created_at: string;
@@ -49,7 +51,7 @@ type ProblemRow = {
 
 // أعمدة عامة فقط، وسائل التواصل في جدول منفصل ولا تُقرأ قيمتها هنا أبدًا
 const publicColumns =
-  "id, title, category, description, status, agree_count, benefit_count, created_at";
+  "id, title, category, description, status, is_sample, agree_count, benefit_count, created_at";
 
 function toPublic(row: ProblemRow): PublicProblem {
   return {
@@ -58,6 +60,7 @@ function toPublic(row: ProblemRow): PublicProblem {
     category: row.category,
     description: row.description,
     status: row.status === "solved" ? "solved" : "published",
+    isSample: row.is_sample,
     agreeCount: row.agree_count,
     benefitCount: row.benefit_count,
     createdAt: row.created_at,

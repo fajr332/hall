@@ -86,7 +86,12 @@ function ProblemDetail({ problem }: { problem: PublicProblem }) {
         <span className="window-controls" aria-hidden="true"><i /><i /><i /></span>
       </div>
       <div className="problem-body">
-        <div className="category">{problem.category}</div>
+        <div className="category">
+          {problem.category}
+          {problem.isSample && (
+            <span className="sample-badge">نموذج تجريبي</span>
+          )}
+        </div>
         {problem.status === "solved" && (
           <div className="category">تم ابتكار حل لها 🤍</div>
         )}
